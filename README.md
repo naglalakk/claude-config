@@ -80,6 +80,36 @@ If the project is shared with others, copy the script into the project's
 `.claude/hooks/` and use `$CLAUDE_PROJECT_DIR/.claude/hooks/...` as the command,
 so the committed settings don't depend on files in your home directory.
 
+### Review findings
+
+`hooks/review_findings.py` shows the `reviewer` and `security-reviewer` findings
+straight from their reports and sends a desktop notification (`notify-send`) for
+critical ones. It applies to every project, so register it in
+`~/.claude/settings.json`:
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "SubagentHandback",
+        "hooks": [
+          { "type": "command", "command": "python3 -I ~/.claude/hooks/review_findings.py" }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "reviewer|security-reviewer",
+        "hooks": [
+          { "type": "command", "command": "python3 -I ~/.claude/hooks/review_findings.py" }
+        ]
+      }
+    ]
+  }
+}
+```
+
 ## Adding things
 
 Add a file under the matching folder and re-run `./install.sh`. For hooks, also
