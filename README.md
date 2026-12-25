@@ -84,12 +84,29 @@ so the committed settings don't depend on files in your home directory.
 
 `hooks/review_findings.py` shows the `reviewer` and `security-reviewer` findings
 straight from their reports and sends a desktop notification (`notify-send`) for
-critical ones. It applies to every project, so register it in
+critical ones. It also blocks the end of a turn while findings are open and no
+agent is working, until the same reviewer reports `OK` or you answer a question
+with the header `Finding`. It applies to every project, so register it in
 `~/.claude/settings.json`:
 
 ```json
 {
   "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python3 -I ~/.claude/hooks/review_findings.py" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "AskUserQuestion",
+        "hooks": [
+          { "type": "command", "command": "python3 -I ~/.claude/hooks/review_findings.py" }
+        ]
+      }
+    ],
     "PreToolUse": [
       {
         "matcher": "SubagentHandback",

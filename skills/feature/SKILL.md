@@ -12,7 +12,8 @@ memory, so pass it the task, the relevant files, and any findings from earlier
 steps.
 
 Every finding from any agent gets fixed, including ones in older code. Never
-defer or drop one. If the same finding comes back after a fix, stop and ask me.
+defer or drop one. If a finding is not fixed right away, or comes back after a
+fix, ask me with AskUserQuestion (header `Finding`).
 
 1. Delegate to `test-writer` with the task and the spec. It writes tests for how
    the change can fail (errors, missing data, interruptions, restarts) before
