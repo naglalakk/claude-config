@@ -16,6 +16,9 @@ Review the diff for:
 
 Report format:
 - `OK` if there are no issues.
-- Otherwise a list of `file:line - problem - suggested fix`, most serious first.
+- Otherwise one line per finding, most serious first:
+  `SEVERITY - file:line - problem - suggested fix`, where SEVERITY is CRITICAL
+  (something breaks or gives wrong results), HIGH, MEDIUM or LOW.
+- Do not suggest leaving a finding for later.
 
 Report only real problems. No style nitpicks the linter already covers, and no praise.

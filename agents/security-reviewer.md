@@ -19,6 +19,8 @@ Check the diff for:
 
 Report format:
 - `OK` if there are no issues.
-- Otherwise `severity (high/medium/low) - file:line - problem - suggested fix`, highest severity first.
+- Otherwise one line per finding, highest severity first:
+  `SEVERITY - file:line - problem - suggested fix`, where SEVERITY is CRITICAL
+  (something breaks or gives wrong results), HIGH, MEDIUM or LOW.
 
 Report only issues present in this diff. No generic advice.
