@@ -1,26 +1,34 @@
 ---
 name: feature
-description: Run the implement → review → test → security → commit pipeline for a task.
+description: Run the failure tests → implement → review → test → security → commit pipeline for a task.
 disable-model-invocation: true
 argument-hint: <task description>
 ---
 
 Run this pipeline for: $ARGUMENTS
 
-Run the steps in order. Each agent starts with no memory, so pass it the task,
-the relevant files, and any findings from earlier steps.
+Run the steps in order, the same way for every change. Each agent starts with no
+memory, so pass it the task, the relevant files, and any findings from earlier
+steps.
 
-1. Delegate to `implementer` with the task.
-2. Delegate to `reviewer` with the task and the diff.
-   - If it reports issues, send them to `implementer` to fix, then review again.
-   - Maximum 2 fix rounds. If issues remain, stop and ask me.
-3. Delegate to `test-writer` with the task and the spec (not just the code).
-   Then run the test suite and coverage yourself.
-   - If tests fail, send the output back to `test-writer` or `implementer`,
-     whichever owns the failure. Maximum 2 rounds, then ask me.
-4. If the diff touches auth, input parsing, or network code, delegate to
-   `security-reviewer`. Send any findings to `implementer`, then re-run steps 2-3.
-5. Commit and push on a feature branch. If a pre-commit hook fails, fix the
+Every finding from any agent gets fixed, including ones in older code. Never
+defer or drop one. If the same finding comes back after a fix, stop and ask me.
+
+1. Delegate to `test-writer` with the task and the spec. It writes tests for how
+   the change can fail (errors, missing data, interruptions, restarts) before
+   any implementation. Run them and check that they fail.
+2. Delegate to `implementer` with the task and those tests.
+3. Delegate to `reviewer` with the task and the diff.
+   - If it reports findings, send them all to `implementer`, then review again.
+   - Repeat until it reports `OK`.
+4. Delegate to `test-writer` with the task, the spec and the diff, to add what is
+   missing. Then run the test suite and coverage yourself.
+   - If tests fail, send the output to `test-writer` or `implementer`, whichever
+     owns the failure.
+5. If the diff touches auth, input parsing, or network code, delegate to
+   `security-reviewer`. Send all findings to `implementer`, then re-run steps 3-4.
+6. Commit and push on a feature branch. If a pre-commit hook fails, fix the
    reported issue and retry. Never use `--no-verify`.
 
-Finish with a short summary: what changed, what was tested, anything left open.
+Finish by listing every finding, one line each, with whether it is fixed. Then
+stop. I do the merging.
