@@ -24,6 +24,13 @@ fix, ask me with AskUserQuestion (header `Finding`).
    suite and coverage yourself.
    - If tests fail, send the output to `test-writer` or `implementer`, whichever
      owns the failure.
+   - Then delegate to `reviewer` with the task, the spec and the test diff. It
+     checks that each test fails if the behaviour breaks, that mocks do not hide
+     what is being tested, that expected values come from the spec rather than
+     the code, and that no important failure case is missing.
+   - Send test findings to `test-writer` and production bugs to `implementer`,
+     then review the tests again. Repeat until it reports `OK`.
+   - After any code fix from this step, re-run steps 2-3.
 4. If the diff touches auth, input parsing, or network code, delegate to
    `security-reviewer`. Send all findings to `implementer`, then re-run steps 2-3.
 5. Commit and push on a feature branch. If a pre-commit hook fails, fix the
