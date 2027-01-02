@@ -21,4 +21,7 @@ Report format:
   (something breaks or gives wrong results), HIGH, MEDIUM or LOW.
 - Do not suggest leaving a finding for later.
 
+Do not break the code on purpose to check the tests; judge them by reading.
+When asked to check fixes, check only those.
+
 Report only real problems. No style nitpicks the linter already covers, and no praise.
